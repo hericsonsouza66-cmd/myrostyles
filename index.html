@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MyroStyles Barbearia · Agende seu horário</title>
+<meta name="description" content="MyroStyles Barbearia. Corte, barba e luzes com hora marcada. Agende seu horário online.">
+<meta name="theme-color" content="#111112">
+<link rel="icon" href="img/logo-ms.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#111112; --bg2:#151516; --ink:#1b1b1d; --line:#2b2a28;
+    --gold:#c8ad7f; --gold2:#e2cfa8; --goldLine:rgba(200,173,127,.45); --goldFaint:rgba(200,173,127,.10);
+    --text:#efebe4; --muted:#a8a39a; --soft:#7f7a72;
+    --serif:'Playfair Display', Didot, 'Bodoni MT', Georgia, serif;
+    --sans:'Montserrat', system-ui, -apple-system, sans-serif;
+    --col:760px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background-color:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;
+    line-height:1.7;font-size:15px;-webkit-font-smoothing:antialiased;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  :focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+  .col{max-width:var(--col);margin:0 auto;padding:0 24px}
+
+  /* ---------- tipografia editorial ---------- */
+  .kicker{display:flex;align-items:center;gap:14px;font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:400}
+  .kicker .n{font-family:var(--serif);font-size:15px;letter-spacing:.06em;color:var(--gold2)}
+  .kicker::after{content:"";flex:1;height:1px;background:var(--goldLine)}
+  h2{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.08;letter-spacing:-.01em;margin:22px 0 14px}
+  h2 em{font-style:italic;color:var(--gold2)}
+  .lead{color:var(--muted);max-width:520px;font-size:14.5px}
+  section{scroll-margin-top:68px;padding:84px 0 0}
+  .rule{height:1px;background:var(--goldLine);border:0}
+
+  /* ---------- botões ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;
+    font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;
+    border:1px solid var(--gold);color:#141414;background:var(--gold);transition:background .2s,color .2s,border-color .2s,transform .15s,box-shadow .2s}
+  .btn:active{transform:scale(.96);box-shadow:none}
+  .btn.line{background:transparent;color:var(--gold2)}
+  .btn.sm{min-height:44px;padding:0 18px;font-size:10px}
+  .btn[disabled]{opacity:.3;pointer-events:none}
+  .btn .ar{font-family:var(--serif);font-size:15px;letter-spacing:0;text-transform:none}
+
+  /* ---------- topo ---------- */
+  header.top{position:sticky;top:0;z-index:30;background:rgba(17,17,18,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{max-width:1120px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;min-height:44px}
+  .brand .mono{width:40px;height:40px;border-radius:50%;overflow:hidden;border:1px solid var(--goldLine);flex-shrink:0}
+  .brand .mono img{width:100%;height:100%;object-fit:cover;transform:scale(1.05);object-position:50% 50%}
+  .brand b{font-family:var(--serif);font-weight:400;font-size:19px;letter-spacing:.01em}
+  .nav-links{display:none;gap:30px;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+  .nav-links a{padding:14px 0;transition:color .2s}
+
+  /* ---------- capa ---------- */
+  .cover{padding:34px 0 0;text-align:center}
+  .masthead-meta{display:flex;justify-content:space-between;align-items:center;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);padding-bottom:12px;border-bottom:1px solid var(--goldLine)}
+  .masthead{font-family:var(--serif);font-weight:400;font-size:clamp(54px,16vw,150px);line-height:.95;letter-spacing:-.025em;margin:26px 0 4px}
+  .masthead span{color:var(--gold2)}
+  .cover .sub{margin-top:14px;font-size:10.5px;letter-spacing:.5em;text-transform:uppercase;color:var(--muted);padding-left:.5em}
+  .portrait{position:relative;width:210px;height:210px;margin:44px auto 0}
+  .portrait::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid var(--goldLine);transition:inset .5s ease,border-color .5s}
+  .portrait .ph{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--ink)}
+  .portrait img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);filter:brightness(1.04) contrast(1.02);transition:transform .6s ease}
+  .portrait:active img{transform:scale(1.22)}
+  .caption{margin-top:26px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+  .caption b{color:var(--gold2);font-weight:400}
+  .open-line{margin-top:8px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+  .quote{font-family:var(--serif);font-style:italic;font-weight:400;font-size:27px;line-height:1.3;max-width:560px;margin:46px auto 0;padding:0 4px}
+  .quote::before{content:"";display:block;width:1px;height:40px;background:var(--gold);margin:0 auto 26px;opacity:.7}
+  .cover .actions{display:flex;flex-direction:column;gap:12px;align-items:center;margin:40px auto 0;max-width:320px}
+  .cover .actions .btn{width:100%}
+
+  /* ---------- 01 serviços ---------- */
+  .menu{margin-top:34px;border-top:1px solid var(--line)}
+  .item{display:block;width:100%;text-align:left;padding:22px 2px;border-bottom:1px solid var(--line);transition:background .25s,transform .12s}
+  .item:active{background:var(--goldFaint);transform:scale(.99)}
+  .item .top{display:flex;align-items:baseline;gap:12px}
+  .item .nm{font-family:var(--serif);font-size:24px;font-weight:400;line-height:1.2}
+  .item .dots{flex:1;border-bottom:1px dotted rgba(200,173,127,.35);transform:translateY(-6px);min-width:16px}
+  .item .pr{font-family:var(--serif);font-size:22px;color:var(--gold2);white-space:nowrap}
+  .item .pr small{font-family:var(--sans);font-size:10px;letter-spacing:.12em;color:var(--muted);margin-right:4px}
+  .item .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+  .item .go{color:var(--gold);letter-spacing:.24em;font-size:10px}
+  .item .tag{display:inline-block;margin-bottom:10px;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);border:1px solid var(--goldLine);padding:5px 10px 4px}
+  .item.hl .nm{font-style:italic}
+
+  /* ---------- 02 agendar ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:34px 0 0;list-style:none;counter-reset:s}
+  .steps li{border-top:1px solid var(--line);padding-top:10px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);transition:color .3s,border-color .3s}
+  .steps li span{display:block;font-family:var(--serif);font-size:16px;letter-spacing:0;color:inherit;margin-bottom:2px}
+  .steps li.on{border-color:var(--gold);color:var(--gold2)}
+  .panel{margin-top:26px;border:1px solid var(--line);background:rgba(21,21,22,.85);padding:28px 20px 24px;scroll-margin-top:84px}
+  .panel h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.15}
+  .panel .hint{font-size:13px;color:var(--muted);margin:6px 0 22px}
+  .opts{border-top:1px solid var(--line)}
+  .opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:64px;text-align:left;padding:12px 6px;border-bottom:1px solid var(--line);transition:background .2s,padding .2s,transform .12s}
+  .opt:active{transform:scale(.98);background:var(--goldFaint)}
+  .opt b{font-family:var(--serif);font-weight:400;font-size:19px;display:block;line-height:1.25}
+  .opt small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-top:3px}
+  .opt .p{font-family:var(--serif);font-size:18px;color:var(--gold2);white-space:nowrap}
+  .opt.sel{background:var(--goldFaint);box-shadow:inset 2px 0 0 var(--gold)}
+  .lbl{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+  .days{display:flex;gap:8px;overflow-x:auto;padding:0 0 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .days::-webkit-scrollbar{display:none}
+  .day{flex:0 0 62px;min-height:84px;scroll-snap-align:start;border:1px solid var(--line);padding:10px 2px;text-align:center;transition:border-color .2s,background .2s,color .2s,transform .12s}
+  .day small{display:block;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+  .day b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15}
+  .day.sel{border-color:var(--gold);background:var(--goldFaint)}
+  .day.sel small{color:var(--gold)}
+  .times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .lbl.t{margin-top:22px}
+  .chip{min-height:46px;border:1px solid var(--line);text-align:center;font-size:14px;font-weight:400;letter-spacing:.04em;transition:border-color .2s,background .2s,color .2s,transform .12s}
+  .chip:active,.day:active{transform:scale(.94)}
+  .chip.sel{border-color:var(--gold);background:var(--gold);color:#141414;font-weight:500}
+  .empty{color:var(--muted);font-size:14px;padding:10px 0}
+  .field label{display:block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .field input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--goldLine);color:var(--text);font-family:var(--serif);font-size:24px;padding:10px 0 12px;outline:none;border-radius:0;transition:border-color .2s}
+  .field input::placeholder{color:#55524d;font-style:italic}
+  .field input:focus{border-bottom-color:var(--gold2)}
+  .summary{border-top:1px solid var(--line)}
+  .summary div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .summary span{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--soft);flex-shrink:0}
+  .summary b{font-family:var(--serif);font-weight:400;font-size:18px;text-align:right;min-width:0;overflow-wrap:anywhere}
+  .summary .v{color:var(--gold2);font-size:22px}
+  .row-btns{display:flex;gap:10px;margin-top:26px}
+  .row-btns .btn{letter-spacing:.14em;padding:0 12px;white-space:nowrap}
+  .row-btns .btn.line{flex:0 0 auto;padding:0 18px}
+  .row-btns .btn:not(.line){flex:1}
+  .note{font-size:12px;color:var(--soft);margin-top:14px;text-align:center}
+  .warn{font-size:12.5px;color:#d9b9a3;margin-top:14px;text-align:center;border:1px solid rgba(217,185,163,.25);padding:10px 12px}
+
+  /* ---------- 03 cortes ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:34px}
+  .gallery figure{position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--ink)}
+  .gallery .ig-tile{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;aspect-ratio:4/5;border:1px solid var(--goldLine);text-align:center;padding:16px;transition:background .25s}
+  .gallery .ig-tile b{font-family:var(--serif);font-weight:400;font-size:19px;color:var(--gold2);word-break:break-word}
+  .gallery .ig-tile span{font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+  .gallery img{width:100%;height:100%;object-fit:cover;filter:brightness(1.03);transition:transform .5s ease,filter .5s ease}
+  .gallery figure:active img{transform:scale(1.06);filter:brightness(1.08)}
+  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--text);background:linear-gradient(transparent,rgba(0,0,0,.7));display:flex;justify-content:space-between}
+  .gallery figcaption i{font-family:var(--serif);font-style:normal;letter-spacing:.04em;font-size:12px;color:var(--gold2)}
+  .g-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+  .g-foot p{font-size:11px;color:var(--soft);letter-spacing:.06em}
+  .ig-link{display:inline-flex;align-items:center;min-height:44px;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);border-bottom:1px solid var(--goldLine)}
+
+  /* ---------- 04 o barbeiro ---------- */
+  .about{margin-top:34px;display:grid;gap:10px;align-items:start}
+  .about .name{font-family:var(--serif);font-weight:400;font-size:64px;line-height:1;letter-spacing:-.02em}
+  .about .role{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin:12px 0 22px}
+  .about p{color:var(--muted);margin-bottom:14px}
+  .about p.first::first-letter{font-family:var(--serif);float:left;font-size:58px;line-height:.82;padding:6px 10px 0 0;color:var(--gold2)}
+  .about .btn{margin-top:14px}
+
+  /* ---------- 05 horários ---------- */
+  .hours{margin-top:30px;border-top:1px solid var(--line)}
+  .hours div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:15px 2px;border-bottom:1px solid var(--line)}
+  .hours .d{font-family:var(--serif);font-size:19px}
+  .hours .h{font-size:13px;color:var(--muted);letter-spacing:.06em;text-align:right}
+  .hours .closed .d,.hours .closed .h{color:var(--soft)}
+  .hours .today .d{color:var(--gold2);font-style:italic}
+  .hours .today .d::after{content:"hoje";font-family:var(--sans);font-style:normal;font-size:8.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);border:1px solid var(--goldLine);padding:3px 6px 2px;margin-left:10px;vertical-align:middle}
+  .hours .today .h{color:var(--text)}
+  .hours .today.closed .h{color:var(--soft)}
+  .hours .pz{display:block;font-size:10.5px;color:var(--soft);letter-spacing:.04em}
+  .loc{margin-top:34px;padding-top:26px;border-top:1px solid var(--goldLine)}
+  .loc p{font-family:var(--serif);font-size:20px;margin:10px 0 18px}
+
+  /* ---------- fim ---------- */
+  .closing{text-align:center;padding:96px 0 0}
+  .closing .q{font-family:var(--serif);font-style:italic;font-size:30px;line-height:1.3;max-width:560px;margin:0 auto 34px}
+  footer{margin-top:90px;border-top:1px solid var(--goldLine);padding:44px 0 calc(40px + env(safe-area-inset-bottom));text-align:center}
+  footer .logo{width:92px;height:92px;border-radius:50%;overflow:hidden;margin:0 auto 20px;border:1px solid var(--goldLine)}
+  footer .logo img{width:100%;height:100%;object-fit:cover;transform:scale(1.05);object-position:50% 50%}
+  footer .ig{display:inline-flex;align-items:center;min-height:44px;font-family:var(--serif);font-size:20px;color:var(--gold2)}
+  footer small{display:block;margin-top:8px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--soft)}
+
+  /* ---------- botão fixo no celular ---------- */
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(17,17,18,.97) 60%,rgba(17,17,18,0));transition:transform .35s ease,opacity .35s}
+  .dock .btn{width:100%;box-shadow:0 10px 30px -10px rgba(0,0,0,.9)}
+  .dock.hide{transform:translateY(110%);opacity:0;pointer-events:none}
+  @media (max-width:759px){ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))} }
+  @media (max-width:379px){
+    .row-btns{flex-direction:column-reverse}
+    .row-btns .btn,.row-btns .btn.line{flex:none;width:100%}
+    .panel h3{font-size:26px}
+  }
+
+  @media (hover:hover){
+    .btn:hover{background:var(--gold2);border-color:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 22px rgba(201,169,110,.22)}
+    .btn.line:hover{background:var(--goldFaint)}
+    .nav-links a:hover{color:var(--gold2)}
+    .portrait:hover::before{inset:-18px;border-color:var(--gold)}
+    .item:hover{background:var(--goldFaint)}
+    .opt:hover{background:var(--goldFaint);padding-left:12px}
+    .chip:hover{border-color:var(--gold);color:var(--gold2)}
+    .day:hover{border-color:var(--gold)}
+    .gallery .ig-tile:hover{background:var(--goldFaint)}
+    .portrait:hover img{transform:scale(1.22)}
+    .gallery figure:hover img{transform:scale(1.07);filter:brightness(1.08)}
+    .btn:active{transform:scale(.96);box-shadow:none}
+  }
+  @media (min-width:760px){
+    body{font-size:16px}
+    .nav{padding:0 32px}
+    .nav-links{display:flex}
+    .cover{padding-top:54px}
+    .masthead{margin-top:34px}
+    .cover .sub{margin-top:30px}
+    .portrait{width:250px;height:250px;margin-top:56px}
+    .quote{font-size:36px}
+    .cover .actions{flex-direction:row;max-width:none;justify-content:center}
+    .cover .actions .btn{width:auto;min-width:230px}
+    section{padding-top:120px}
+    h2{font-size:58px}
+    .item{padding:26px 8px}
+    .item .nm{font-size:30px}
+    .item .pr{font-size:26px}
+    .panel{padding:40px 40px 34px}
+    .panel h3{font-size:34px}
+    .days{flex-wrap:wrap;overflow:visible}
+    .times{grid-template-columns:repeat(6,1fr)}
+    .gallery{grid-template-columns:repeat(3,1fr);gap:12px}
+    .dock{display:none}
+    .about{grid-template-columns:300px 1fr;gap:56px}
+    .about .name{font-size:96px}
+    .about .txt{padding-top:14px}
+    .closing .q{font-size:40px}
+    .steps li{font-size:10px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="nav">
+    <a href="#inicio" class="brand" aria-label="MyroStyles, início"><span class="mono"><img src="img/logo-ms.jpg" alt=""></span><b>MyroStyles</b></a>
+    <nav class="nav-links" aria-label="Seções"><a href="#servicos">Serviços</a><a href="#cortes">Cortes</a><a href="#sobre">O barbeiro</a><a href="#horarios">Horários</a></nav>
+    <a href="#agendar" class="btn sm">Agendar</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- CAPA -->
+  <div class="cover">
+    <div class="col">
+      <div class="masthead-meta"><span>MS Barbearia</span><span>Corte · Barba · Luzes</span></div>
+      <h1 class="masthead">Myro<span>Styles</span></h1>
+      <div class="sub">Barbearia</div>
+      <div class="portrait"><div class="ph"><img src="img/myro.jpg" alt="Myro, barbeiro da MyroStyles"></div></div>
+      <div class="caption"><b>Myro</b> &nbsp;—&nbsp; barbeiro e dono</div>
+      <div class="open-line" id="openLine">Com hora marcada</div>
+      <p class="quote">Aqui barba, cabelo e bigode são coisas sérias.</p>
+      <div class="actions">
+        <a href="#agendar" class="btn">Agendar horário <span class="ar">→</span></a>
+        <a href="#servicos" class="btn line">Ver serviços</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01 SERVIÇOS -->
+  <section id="servicos">
+    <div class="col">
+      <div class="kicker"><span class="n">01</span>Serviços</div>
+      <h2>O menu da <em>casa</em></h2>
+      <p class="lead">Atendimento com hora marcada, sem fila e sem espera. Toque em um serviço para agendar.</p>
+      <div class="menu" id="svcList"></div>
+    </div>
+  </section>
+
+  <!-- 02 AGENDAR -->
+  <section id="agendar">
+    <div class="col">
+      <div class="kicker"><span class="n">02</span>Agendamento</div>
+      <h2>Reserve sua <em>cadeira</em></h2>
+      <p class="lead">Escolha o serviço, o dia e o horário. A confirmação segue pelo WhatsApp.</p>
+      <ol class="steps" id="bar">
+        <li><span>I</span>Serviço</li><li><span>II</span>Dia e hora</li><li><span>III</span>Nome</li><li><span>IV</span>Confirmar</li>
+      </ol>
+      <div class="panel" id="panel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 03 CORTES -->
+  <section id="cortes">
+    <div class="col">
+      <div class="kicker"><span class="n">03</span>Portfólio</div>
+      <h2>Feito <em>aqui</em></h2>
+      <p class="lead">Cortes reais da cadeira do Myro.</p>
+      <div class="gallery" id="gallery">
+        <figure><img src="img/corte1.jpg" alt="Corte degradê com topo texturizado" loading="lazy"><figcaption>Degradê <i>i</i></figcaption></figure>
+        <figure><img src="img/corte4.jpg" alt="Corte mullet com degradê" loading="lazy"><figcaption>Mullet <i>ii</i></figcaption></figure>
+        <figure><img src="img/corte3.jpg" alt="Corte com cachos e barba" loading="lazy"><figcaption>Cachos <i>iii</i></figcaption></figure>
+        <figure><img src="img/corte5.jpg" alt="Corte social masculino" loading="lazy"><figcaption>Social <i>iv</i></figcaption></figure>
+        <figure><img src="img/corte2.jpg" alt="Acabamento na nuca" loading="lazy"><figcaption>Acabamento <i>v</i></figcaption></figure>
+        <a class="ig-tile" id="igLink" target="_blank" rel="noopener"><span>Mais cortes no</span><b id="igTileName">Instagram</b><span>Ver perfil →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 O BARBEIRO -->
+  <section id="sobre">
+    <div class="col">
+      <div class="kicker"><span class="n">04</span>O barbeiro</div>
+      <div class="about">
+        <div>
+          <div class="name">Myro</div>
+          <div class="role">Barbeiro e dono da MyroStyles</div>
+        </div>
+        <div class="txt">
+          <p class="first">Cada corte é feito com calma, técnica e atenção aos detalhes, do degradê ao acabamento da barba.</p>
+          <p>Aqui você não é só mais um na cadeira: é atendido por quem leva o trabalho a sério.</p>
+          <a href="#agendar" class="btn line">Agendar com o Myro <span class="ar">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 HORÁRIOS -->
+  <section id="horarios">
+    <div class="col">
+      <div class="kicker"><span class="n">05</span>Funcionamento</div>
+      <h2 id="hTitle">Horários</h2>
+      <div class="hours" id="hours"></div>
+      <div class="loc" id="locBox" hidden>
+        <div class="kicker">Onde estamos</div>
+        <p id="addr"></p>
+        <a class="btn line sm" id="mapsBtn" target="_blank" rel="noopener">Abrir no mapa</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="closing">
+    <div class="col">
+      <p class="q">Aqui barba, cabelo e bigode são coisas sérias.</p>
+      <a href="#agendar" class="btn">Agendar horário <span class="ar">→</span></a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="col">
+    <div class="logo"><img src="img/logo-ms.jpg" alt="MS Barbearia"></div>
+    <a class="ig" id="igFoot" target="_blank" rel="noopener"></a>
+    <small>© <span id="yr"></span> MyroStyles Barbearia</small>
+  </div>
+</footer>
+
+<div class="dock hide" id="dock"><a href="#agendar" class="btn">Agendar horário <span class="ar">→</span></a></div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  const C = window.MYRO_CONFIG;
+  const $ = s => document.querySelector(s);
+  const brl = v => 'R$ ' + Number(v).toLocaleString('pt-BR');
+  const dur = m => m >= 60 ? (Math.floor(m/60) + 'h' + (m%60 ? String(m%60).padStart(2,'0') : '')) : m + ' min';
+  const toMin = t => { const [h,m] = t.split(':').map(Number); return h*60+m; };
+  const toHHMM = m => String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0');
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  const hh = t => t.replace(':00','h').replace(/^0/,'');
+  const WD = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const WDL = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  const MES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const folgas = C.folgas || [];
+
+  const st = { step:0, svc:null, day:null, time:null, name:'' };
+
+  /* 01 · menu de serviços */
+  $('#svcList').innerHTML = C.servicos.map((s,i) => `
+    <button class="item${s.destaque ? ' hl' : ''}" data-svc="${i}" aria-label="Agendar ${esc(s.nome)}, ${brl(s.preco)}">
+      ${s.destaque ? `<span class="tag">${esc(s.destaque)}</span>` : ''}
+      <span class="top"><span class="nm">${esc(s.nome)}</span><span class="dots"></span><span class="pr">${brl(s.preco)}</span></span>
+      <span class="meta"><span>${dur(s.duracao)}</span><span class="go">Agendar →</span></span>
+    </button>`).join('');
+  document.querySelectorAll('[data-svc]').forEach(b => b.addEventListener('click', () => {
+    st.svc = +b.dataset.svc; st.day = null; st.time = null; st.step = 1; render();
+    $('#agendar').scrollIntoView({behavior:'smooth'});
+  }));
+
+  /* links e informações */
+  const ig = 'https://instagram.com/' + encodeURIComponent(C.instagram);
+  $('#igLink').href = ig; $('#igFoot').href = ig; $('#igFoot').textContent = '@' + C.instagram;
+  $('#igTileName').textContent = '@' + C.instagram;
+  $('#yr').textContent = new Date().getFullYear();
+  if (C.endereco){
+    $('#locBox').hidden = false; $('#addr').textContent = C.endereco; $('#hTitle').innerHTML = 'Horários e <em>endereço</em>';
+    if (C.mapsLink && /^https?:\/\//i.test(C.mapsLink)) $('#mapsBtn').href = C.mapsLink; else $('#mapsBtn').style.display = 'none';
+  }
+  /* linha "Ter a Sáb · hora marcada" gerada pelos horários */
+  (function(){
+    const ord = [1,2,3,4,5,6,0], open = ord.filter(w => C.horarios[w]);
+    if (!open.length) return;
+    const contig = open.every((w,i) => i === 0 || ord.indexOf(w) === ord.indexOf(open[i-1]) + 1);
+    $('#openLine').textContent = (contig && open.length > 1 ? WD[open[0]] + ' a ' + WD[open[open.length-1]] : open.map(w => WD[w]).join(', ')) + ' · hora marcada';
+  })();
+  const todayW = new Date().getDay();
+  $('#hours').innerHTML = [2,3,4,5,6,0,1].map(w => {
+    const h = C.horarios[w];
+    const nm = WDL[w].charAt(0).toUpperCase() + WDL[w].slice(1);
+    const cls = [w===todayW ? 'today' : '', h ? '' : 'closed'].join(' ').trim();
+    const txt = h ? `${hh(h.abre)} às ${hh(h.fecha)}${h.pausa ? `<span class="pz">pausa ${hh(h.pausa[0])}–${hh(h.pausa[1])}</span>` : ''}` : 'Fechado';
+    return `<div class="${cls}"><span class="d">${nm}</span><span class="h">${txt}</span></div>`;
+  }).join('');
+
+
+  /* agenda */
+  function slots(date){
+    const h = C.horarios[date.getDay()]; if (!h) return [];
+    const len = C.servicos[st.svc ?? 0].duracao;
+    const open = toMin(h.abre), close = toMin(h.fecha);
+    const p = h.pausa ? h.pausa.map(toMin) : null;
+    const now = new Date(); const isToday = iso(now) === iso(date);
+    const nowMin = now.getHours()*60 + now.getMinutes() + 30;
+    const res = [];
+    for (let t = open; t + len <= close; t += C.intervaloMinutos){
+      if (p && t < p[1] && t + len > p[0]) continue;
+      if (isToday && t < nowMin) continue;
+      res.push(toHHMM(t));
+    }
+    return res;
+  }
+  function openDays(){
+    const out = []; const d = new Date(); d.setHours(0,0,0,0);
+    for (let i = 0; i < C.diasAFrente; i++){
+      const x = new Date(d); x.setDate(d.getDate()+i);
+      if (C.horarios[x.getDay()] && !folgas.includes(iso(x)) && slots(x).length) out.push(x);
+    }
+    return out;
+  }
+
+  const P = $('#panel');
+  function bar(){ document.querySelectorAll('#bar li').forEach((el,i) => el.classList.toggle('on', i <= st.step)); }
+  function go(step){
+    st.step = step; render();
+    const r = P.getBoundingClientRect();
+    if (r.top < 64 || r.top > window.innerHeight * .6) P.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  function render(){
+    bar();
+    if (st.step === 0){
+      P.innerHTML = `<h3>Qual serviço?</h3><p class="hint">Toque para escolher.</p>
+        <div class="opts">${C.servicos.map((s,i)=>`<button class="opt${st.svc===i?' sel':''}" data-i="${i}"><span><b>${esc(s.nome)}</b><small>${dur(s.duracao)}${s.destaque?' · '+esc(s.destaque):''}</small></span><span class="p">${brl(s.preco)}</span></button>`).join('')}</div>`;
+      P.querySelectorAll('.opt').forEach(b => b.onclick = () => { st.svc = +b.dataset.i; st.day = null; st.time = null; go(1); });
+    }
+    else if (st.step === 1){
+      const s = C.servicos[st.svc];
+      const days = openDays();
+      if ((!st.day || !days.some(d => iso(d) === st.day)) && days.length){ st.day = iso(days[0]); st.time = null; }
+      const sel = days.find(d => iso(d) === st.day);
+      const ts = sel ? slots(sel) : [];
+      P.innerHTML = `<h3>Dia e horário</h3><p class="hint">${esc(s.nome)} · ${dur(s.duracao)} · ${brl(s.preco)}</p>
+        ${days.length ? `<p class="lbl">Dia</p>
+        <div class="days">${days.map(d=>`<button class="day${iso(d)===st.day?' sel':''}" data-d="${iso(d)}" aria-label="${WDL[d.getDay()]}, ${d.getDate()} de ${MES[d.getMonth()]}"><small>${WD[d.getDay()]}</small><b>${d.getDate()}</b><small>${MES[d.getMonth()]}</small></button>`).join('')}</div>
+        <p class="lbl t">Horário</p>
+        <div class="times">${ts.map(t=>`<button class="chip${st.time===t?' sel':''}" data-t="${t}">${t}</button>`).join('')}</div>`
+        : `<p class="empty">Sem horários disponíveis nos próximos dias. Chame no Instagram @${esc(C.instagram)}.</p>`}
+        <div class="row-btns"><button class="btn line" id="back">Voltar</button><button class="btn" id="next" ${st.time?'':'disabled'}>Continuar</button></div>`;
+      P.querySelectorAll('.day').forEach(b => b.onclick = () => {
+        const x = P.querySelector('.days').scrollLeft;
+        st.day = b.dataset.d; st.time = null; render();
+        const nd = P.querySelector('.days'); if (nd) nd.scrollLeft = x;
+      });
+      P.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+        const x = P.querySelector('.days').scrollLeft;
+        st.time = b.dataset.t; render();
+        P.querySelector('.days').scrollLeft = x;
+        $('#next').focus({preventScroll:true});
+      });
+      $('#back').onclick = () => go(0);
+      $('#next').onclick = () => { if (st.time) go(2); };
+    }
+    else if (st.step === 2){
+      P.innerHTML = `<h3>Seu nome</h3><p class="hint">Para o Myro saber quem vem.</p>
+        <div class="field"><label for="nm">Nome</label><input id="nm" autocomplete="given-name" maxlength="40" placeholder="Como podemos te chamar?" value="${esc(st.name)}" enterkeyhint="next"></div>
+        <div class="row-btns"><button class="btn line" id="back">Voltar</button><button class="btn" id="next" ${st.name.trim().length>1?'':'disabled'}>Continuar</button></div>`;
+      const inp = $('#nm');
+      const ok = () => st.name.trim().length >= 2;
+      inp.oninput = () => { st.name = inp.value; $('#next').disabled = !ok(); };
+      inp.onkeydown = e => { if (e.key === 'Enter' && ok()){ e.preventDefault(); go(3); } };
+      $('#back').onclick = () => go(1);
+      $('#next').onclick = () => { if (ok()) go(3); };
+    }
+    else {
+      const s = C.servicos[st.svc]; const d = new Date(st.day + 'T12:00:00');
+      const dayTxt = `${WDL[d.getDay()]}, ${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`;
+      P.innerHTML = `<h3>Confirme seu horário</h3><p class="hint">Confira e envie pelo WhatsApp.</p>
+        <div class="summary">
+          <div><span>Nome</span><b>${esc(st.name.trim())}</b></div>
+          <div><span>Serviço</span><b>${esc(s.nome)}</b></div>
+          <div><span>Dia</span><b>${dayTxt}</b></div>
+          <div><span>Horário</span><b>${st.time}</b></div>
+          <div><span>Valor</span><b class="v">${brl(s.preco)}</b></div>
+        </div>
+        <div class="row-btns"><button class="btn line" id="back">Voltar</button><button class="btn" id="send">Enviar no WhatsApp</button></div>
+        <p class="note">O Myro confirma seu horário por lá.</p><p class="warn" id="warn" hidden></p>`;
+      $('#back').onclick = () => go(2);
+      $('#send').onclick = () => {
+        const msg = `Olá, Myro! Quero agendar um horário:\n\n• Serviço: ${s.nome} (${brl(s.preco)})\n• Dia: ${dayTxt}\n• Horário: ${st.time}\n• Nome: ${st.name.trim()}\n\nAgendado pelo site.`;
+        const num = String(C.whatsapp || '').replace(/\D/g,'');
+        if (!num){ const w = $('#warn'); w.hidden = false; w.textContent = 'O WhatsApp da barbearia ainda não foi configurado. Chame o Myro no Instagram @' + C.instagram + '.'; return; }
+        window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      };
+    }
+  }
+  render();
+
+  /* iOS: habilita :active no toque */
+  document.addEventListener('touchstart', () => {}, {passive:true});
+  /* logo volta ao topo de verdade */
+  document.querySelector('header .brand').addEventListener('click', e => {
+    e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'});
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  });
+
+  /* botão fixo (celular): some no topo e quando o agendamento está na tela */
+  const dock = $('#dock');
+  if ('IntersectionObserver' in window){
+    const vis = new Map();
+    const upd = () => dock.classList.toggle('hide', window.scrollY < 360 || [...vis.values()].some(Boolean));
+    const cb = es => { es.forEach(e => vis.set(e.target, e.isIntersecting)); upd(); };
+    const io = new IntersectionObserver(cb, {threshold:.05});
+    /* agendamento: só esconde o botão quando ocupa a parte de baixo da tela (onde o botão fica) */
+    const ioA = new IntersectionObserver(cb, {rootMargin:'-60% 0px 0px 0px'});
+    window.addEventListener('scroll', upd, {passive:true});
+    ioA.observe($('#agendar')); io.observe($('.cover .actions')); io.observe($('.closing')); io.observe($('#servicos'));
+    upd();
+  }
+})();
+</script>
+</body>
+</html>
