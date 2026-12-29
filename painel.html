@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agenda · MS Barbearia</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111112">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/painel.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Agenda MS">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111112;--ink:#1a1a1c;--line:#33312e;--gold:#c8ad7f;--gold2:#e2cfa8;--gl:rgba(200,173,127,.45);--gf:rgba(200,173,127,.1);--text:#efebe4;--muted:#b3aea5;--bad:#e6a48c;--serif:'Playfair Display',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums tabular-nums}
+button,input,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.w{max-width:680px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header .w{display:flex;align-items:center;gap:12px;height:64px}
+header img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid var(--gl)}
+header b{font:400 20px var(--serif);flex:1}
+header button{min-height:44px;padding:0 4px;color:var(--muted);font-size:14px}
+main{padding:24px 0 calc(110px + env(safe-area-inset-bottom))}
+h1{font:400 32px/1.15 var(--serif)}h2{font:400 24px/1.2 var(--serif);margin-bottom:6px}
+.sub{color:var(--muted);font-size:15px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;font-weight:600;font-size:15px;background:var(--gold);color:#141414;border:1px solid var(--gold);transition:transform .12s,opacity .2s}
+.btn:active{transform:scale(.97)}.btn.l{background:none;color:var(--gold2);border-color:var(--gl);font-weight:500}.btn.bad{background:none;border-color:rgba(230,164,140,.5);color:var(--bad);font-weight:500}.btn.bad.certeza{background:var(--bad);color:#141414}
+.btn.s{min-height:44px;font-size:14px;padding:0 14px}.btn.full{width:100%}.btn[disabled]{opacity:.45;pointer-events:none}
+label{display:block;font-size:14px;color:var(--muted);margin:18px 0 6px}
+input:not([type=checkbox]),select{width:100%;min-height:50px;padding:0 14px;background:var(--ink);border:1px solid var(--line);border-radius:0;font-size:16px;-webkit-appearance:none;appearance:none}
+select{padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23c8ad7f' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+input:focus,select:focus{border-color:var(--gold);outline:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.msg{margin-top:16px;padding:12px 14px;border:1px solid var(--gl);font-size:15px;color:var(--gold2)}.msg.e{border-color:rgba(230,164,140,.45);color:var(--bad)}
+/* dias */
+.dias{display:flex;gap:8px;overflow-x:auto;margin:20px -20px 0;padding:0 20px 6px;scrollbar-width:none}.dias::-webkit-scrollbar{display:none}
+.dia{flex:0 0 60px;min-height:80px;border:1px solid var(--line);text-align:center;padding:8px 2px;position:relative}
+.dia small{display:block;font-size:12px;color:var(--muted)}.dia b{display:block;font:400 25px/1.2 var(--serif)}
+.dia.on{border-color:var(--gold);background:var(--gf)}.dia i{display:block;height:16px;font:500 12px/16px var(--sans);color:var(--gold2)}.dia.fe b{color:#77726a}
+.tit{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:26px 0 4px}.tit span{color:var(--muted);font-size:15px;white-space:nowrap}
+.it{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.it .h{font:400 21px/1.25 var(--serif);color:var(--gold2)}.it .h small{display:block;font:400 13px var(--sans);color:var(--muted)}
+.it .n{font:400 20px/1.25 var(--serif);overflow-wrap:anywhere}.it .d{color:var(--muted);font-size:15px;margin-top:2px}
+.it .a{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.it.ps{opacity:.55}.it.bl .n{color:var(--muted)}
+.vz{padding:34px 0;color:var(--muted);text-align:center;border-bottom:1px solid var(--line)}
+.acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+/* semana */
+.sem{border-top:1px solid var(--line);margin-top:18px}.sd{padding:14px 0;border-bottom:1px solid var(--line)}
+.sd .t{display:flex;justify-content:space-between;align-items:center;margin:0;min-height:44px;font:400 20px var(--serif);color:var(--text);cursor:pointer}
+.sw{appearance:none;-webkit-appearance:none;width:52px;height:30px;border-radius:15px;background:#3a3835;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
+.sw::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:var(--text);left:3px;top:3px;transition:left .2s}.sw:checked{background:var(--gold)}.sw:checked::after{left:25px;background:#141414}
+.sd label:not(.t){margin-top:10px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#0c0c0d;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav .w{display:grid;grid-template-columns:repeat(3,1fr);padding:0 8px}
+nav button{min-height:60px;font-size:14px;font-weight:500;color:var(--muted);border-top:2px solid transparent;margin-top:-1px}nav button.on{color:var(--gold2);border-color:var(--gold)}
+.ent{max-width:400px;margin:0 auto;padding-top:24px}
+</style>
+</head>
+<body>
+<header><div class="w"><img src="/img/logo-ms.webp" alt="" width="40" height="40"><b>MS Barbearia</b><button id="sair" hidden>Sair</button></div></header>
+<main><div class="w" id="app"><p class="sub">Abrindo…</p></div></main>
+<nav id="nav" hidden><div class="w"><button data-t="agenda">Agenda</button><button data-t="fechar">Fechar horário</button><button data-t="semana">Dias e horas</button></div></nav>
+<script src="/vendor/supabase.js"></script>
+<script src="/config.js"></script>
+<script>
+(function(){
+const A = window.MYRO_CONFIG.agenda, db = supabase.createClient(A.url, A.chave), $ = s => document.querySelector(s), app = $('#app');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p2 = n => String(n).padStart(2,'0'), iso = d => d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const agora = () => { const d = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Boa_Vista'})); return isNaN(d) ? new Date() : d; };
+const mais = (s,n) => { const d = new Date(s+'T12:00:00'); d.setDate(d.getDate()+n); return iso(d); };
+const WD = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'], WDL = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'], MES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const brl = v => 'R$ ' + Number(v).toLocaleString('pt-BR',{minimumFractionDigits:Number(v)%1?2:0});
+const longo = s => { const d = new Date(s+'T12:00:00'); return (s === iso(agora()) ? 'Hoje' : WDL[d.getDay()]) + ', ' + d.getDate() + ' de ' + MES[d.getMonth()]; };
+const min = t => +t.slice(0,2)*60 + +t.slice(3,5), hm = m => p2(Math.floor(m/60))+':'+p2(m%60);
+let aba = 'agenda', dia = iso(agora()), D = {ag:[],bl:[],ho:[],sv:[]}, aviso = '', logado = false;
+const msg = (t,e) => t ? `<p class="msg${e?' e':''}" role="status">${esc(t)}</p>` : '';
+const codigo = () => { const m = /^#acesso=([\w-]{32,128})$/.exec(location.hash); return m ? m[1] : ''; };
+
+function entrar(erro){
+  logado = false; $('#nav').hidden = true; $('#sair').hidden = true;
+  app.innerHTML = `<form class="ent" id="f"><h1>Sua agenda</h1><p class="sub">Entre para ver e mexer nos horários.</p>
+    <label for="em">E-mail</label><input id="em" type="email" autocomplete="username" autocapitalize="none" required>
+    <label for="se">Senha</label><input id="se" type="password" autocomplete="current-password" required>${msg(erro,1)}
+    <button class="btn full" style="margin-top:22px">Entrar</button><p class="sub">Esqueceu a senha? Peça um novo link de acesso a quem cuida do seu site.</p></form>`;
+  $('#f').onsubmit = async e => { e.preventDefault(); const b = $('#f button'), em = $('#em').value.trim(); b.disabled = true; b.textContent = 'Entrando…';
+    const {error} = await db.auth.signInWithPassword({email:em, password:$('#se').value});
+    if (error){ entrar(/invalid/i.test(error.message) ? 'E-mail ou senha não confere.' : 'Não consegui entrar agora. Tente de novo.'); $('#em').value = em; $('#se').focus(); } else abrir(); };
+}
+function primeiro(cod, erro){
+  $('#nav').hidden = true; $('#sair').hidden = true;
+  app.innerHTML = `<form class="ent" id="f"><h1>Bem-vindo, Myro</h1><p class="sub">Crie a senha da sua agenda. Só você vai saber.</p>
+    <label for="s1">Nova senha</label><input id="s1" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+    <label for="s2">Repita a senha</label><input id="s2" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+    <p class="sub">Pelo menos 8 letras ou números.</p>${msg(erro,1)}<button class="btn full" style="margin-top:22px">Criar e entrar</button></form>`;
+  $('#f').onsubmit = async e => { e.preventDefault(); const s = $('#s1').value; if (s !== $('#s2').value) return primeiro(cod, 'As duas senhas estão diferentes.');
+    const b = $('#f button'); b.disabled = true; b.textContent = 'Criando…'; let r = {};
+    try { r = await (await fetch(A.url+'/functions/v1/primeiro-acesso',{method:'POST',headers:{'Content-Type':'application/json',apikey:A.chave},body:JSON.stringify({codigo:cod,senha:s})})).json(); } catch(x){ r = {erro:'rede'}; }
+    if (!r.email) return primeiro(cod, r.erro === 'link' ? 'Este link já foi usado ou venceu. Peça um novo.' : r.erro === 'senha' ? 'Escolha uma senha mais forte.' : 'Não deu certo agora. Tente de novo.');
+    history.replaceState(null,'',location.pathname); const {error} = await db.auth.signInWithPassword({email:r.email,password:s}); error ? entrar('Senha criada. Agora entre com ela.') : abrir(); };
+}
+async function abrir(){
+  const {data:{session}} = await db.auth.getSession(); if (!session) return entrar();
+  const {data,error} = await db.rpc('sou_admin');
+  if (error){ app.innerHTML = msg('Sem conexão com a agenda.',1) + '<button class="btn full" id="dn" style="margin-top:14px">Tentar de novo</button>'; $('#dn').onclick = abrir; return; }
+  if (!data){ await db.auth.signOut(); return entrar('Esta conta não tem acesso à agenda.'); }
+  logado = true; $('#nav').hidden = false; $('#sair').hidden = false; await ler(); tela();
+}
+async function ler(){
+  const h = iso(agora());
+  const r = await Promise.all([
+    db.from('agendamentos').select('*').eq('status','marcado').gte('inicio',mais(h,-7)).lt('inicio',mais(h,61)).order('inicio'),
+    db.from('bloqueios').select('*').gte('fim',mais(h,-7)).order('inicio'), db.from('horarios').select('*').order('dia'), db.from('servicos').select('*').eq('ativo',true).order('ordem')]);
+  const er = r.find(x => x.error); if (er) { aviso = 'Sem conexão. Mostrando a última versão da agenda.'; return false; }
+  [D.ag,D.bl,D.ho,D.sv] = r.map(x => x.data); return true;
+}
+function tela(){
+  document.querySelectorAll('nav button').forEach(b => { b.classList.toggle('on', b.dataset.t === aba); b.setAttribute('aria-current', b.dataset.t === aba ? 'page' : 'false'); });
+  ({agenda, fechar, semana, encaixe})[aba](); aviso = '';
+}
+const doDia = s => D.ag.filter(a => a.inicio.slice(0,10) === s), blDia = s => D.bl.filter(b => b.inicio < s+'T24' && b.fim > s+'T00:00:00');
+const cheio = s => D.bl.some(b => b.inicio <= s+'T00:00:00' && b.fim >= mais(s,1)+'T00:00:00');
+/* cancelar e liberar pedem um segundo toque */
+function certeza(b, txt, fn){ b.onclick = () => { if (!b.classList.contains('certeza')){ const o = b.textContent; b.classList.add('certeza'); b.textContent = txt; setTimeout(() => { if (b.isConnected && !b.disabled){ b.classList.remove('certeza'); b.textContent = o; } }, 4000); } else { b.disabled = true; fn(); } }; }
+function agenda(){
+  const h = iso(agora()), dias = [...Array(30)].map((_,i) => mais(h,i)), now = h+'T'+hm(agora().getHours()*60+agora().getMinutes());
+  const l = [...doDia(dia).map(a => ({i:a.inicio,a})), ...blDia(dia).map(b => ({i:b.inicio,b}))].sort((x,y) => x.i < y.i ? -1 : 1);
+  const soma = doDia(dia).reduce((t,a) => t + +a.preco, 0), n = doDia(dia).length, w = new Date(dia+'T12:00:00').getDay(), ho = D.ho.find(x => x.dia === w);
+  app.innerHTML = `<h1>Agenda</h1>${msg(aviso)}<div class="dias">${dias.map(s => { const d = new Date(s+'T12:00:00'), q = doDia(s).length, f = cheio(s) || !(D.ho.find(x => x.dia === d.getDay())||{}).aberto;
+    return `<button class="dia${s===dia?' on':''}${f?' fe':''}" data-d="${s}" aria-pressed="${s===dia}" aria-label="${longo(s)}, ${q} clientes"><small>${s===h?'Hoje':WD[d.getDay()]}</small><b>${d.getDate()}</b><i>${q ? q : f ? 'fech.' : ''}</i></button>`; }).join('')}</div>
+    <div class="tit"><h2>${longo(dia)}</h2><span>${n ? n + (n>1?' clientes':' cliente') + ' · ' + brl(soma) : ''}</span></div>
+    ${l.length ? l.map(x => x.a ? `<article class="it${x.a.fim.slice(0,16) < now ? ' ps':''}"><div class="h">${x.a.inicio.slice(11,16)}<small>até ${x.a.fim.slice(11,16)}</small></div><div><div class="n">${esc(x.a.nome)}</div><div class="d">${esc(x.a.servico_nome)} · ${brl(x.a.preco)}</div>
+      <div class="a">${x.a.whatsapp ? `<a class="btn l s" target="_blank" rel="noopener" href="https://wa.me/${esc(x.a.whatsapp)}">WhatsApp</a>` : ''}<button class="btn bad s" data-c="${x.a.id}">Cancelar</button></div></div></article>`
+      : `<article class="it bl"><div class="h">${x.b.inicio.slice(0,10) < dia || x.b.inicio.slice(11,16) === '00:00' ? 'Dia' : x.b.inicio.slice(11,16)}<small>${cheio(dia) ? 'todo' : 'até ' + x.b.fim.slice(11,16)}</small></div><div><div class="n">Fechado</div>${x.b.motivo ? `<div class="d">${esc(x.b.motivo)}</div>`:''}<div class="a"><button class="btn l s" data-l="${x.b.id}">Abrir de novo</button></div></div></article>`).join('')
+      : `<p class="vz">${ho && ho.aberto ? 'Nenhum cliente marcado.' : 'A barbearia não abre neste dia.'}</p>`}
+    <div class="acoes"><button class="btn" id="enc">Marcar cliente</button><button class="btn l" id="fec">Fechar horário</button></div>`;
+  const ds = $('.dias'), on = $('.dia.on'); if (on) ds.scrollLeft = Math.max(0, on.offsetLeft - ds.offsetLeft - 120);
+  document.querySelectorAll('.dia').forEach(b => b.onclick = () => { dia = b.dataset.d; tela(); });
+  document.querySelectorAll('[data-c]').forEach(b => certeza(b,'Toque de novo para cancelar', async () => { const {error} = await db.from('agendamentos').update({status:'cancelado'}).eq('id',b.dataset.c); await ler(); aviso = error ? 'Não consegui cancelar. Tente de novo.' : 'Cancelado. O horário voltou para o site.'; tela(); }));
+  document.querySelectorAll('[data-l]').forEach(b => certeza(b,'Toque de novo para abrir', async () => { const {error} = await db.from('bloqueios').delete().eq('id',b.dataset.l); await ler(); aviso = error ? 'Não consegui abrir. Tente de novo.' : 'Aberto de novo no site.'; tela(); }));
+  $('#enc').onclick = () => { aba = 'encaixe'; tela(); scrollTo(0,0); }; $('#fec').onclick = () => { aba = 'fechar'; tela(); scrollTo(0,0); };
+}
+const horas = (sel, ini=360, fim=1410) => { let o = ''; for (let m = ini; m <= fim; m += 30) o += `<option${hm(m)===sel?' selected':''}>${hm(m)}</option>`; return o; };
+function encaixe(){
+  const hoje = dia === iso(agora()), base = hoje ? Math.min(1410, Math.ceil((agora().getHours()*60+agora().getMinutes())/30)*30) : 600;
+  app.innerHTML = `<form id="f"><h1>Marcar cliente</h1><p class="sub">Para quem chamou por fora do site.</p>
+    <label for="sv">Serviço</label><select id="sv">${D.sv.filter(s => (!s.valido_de||dia>=s.valido_de)&&(!s.valido_ate||dia<=s.valido_ate)).map(s => `<option value="${s.id}">${esc(s.nome)} · ${brl(s.preco)}</option>`).join('')}</select>
+    <div class="two"><div><label for="di">Dia</label><input id="di" type="date" value="${dia}" min="${iso(agora())}" max="${mais(iso(agora()),60)}" required></div><div><label for="ho">Horário</label><select id="ho">${horas(hm(base))}</select></div></div>
+    <label for="no">Nome</label><input id="no" maxlength="40" minlength="2" required autocomplete="off"><label for="te">WhatsApp (se quiser)</label><input id="te" type="tel" inputmode="tel" autocomplete="off" placeholder="(95) 90000-0000">
+    <div id="m"></div><div class="acoes"><button type="button" class="btn l" id="vo">Voltar</button><button class="btn">Marcar</button></div></form>`;
+  $('#vo').onclick = () => { aba = 'agenda'; tela(); };
+  $('#f').onsubmit = async e => { e.preventDefault(); const er = t => { $('#m').innerHTML = msg(t,1); };
+    let t = $('#te').value.replace(/\D/g,''); if (t && t.length < 12) t = '55'+t; if (t && !/^55\d{10,11}$/.test(t)) return er('Confira o WhatsApp, com DDD.');
+    const s = D.sv.find(x => x.id === $('#sv').value), no = $('#no').value.trim().replace(/\s+/g,' '), i = min($('#ho').value), di = $('#di').value, fi = i + s.duracao; if (no.length < 2) return er('Digite o nome.');
+    const fim = fi >= 1440 ? mais(di,1)+'T'+hm(fi-1440) : di+'T'+hm(fi), ini = di+'T'+hm(i); const b = $('#f .btn:not(.l)'); 
+    if (D.bl.some(x => x.inicio.slice(0,16) < fim && x.fim.slice(0,16) > ini)) return er('Esse horário está fechado. Abra ele primeiro na agenda.');
+    b.disabled = true;
+    const {error} = await db.from('agendamentos').insert({servico_id:s.id,servico_nome:s.nome,preco:s.preco,nome:no,whatsapp:t||null,inicio:ini,fim,origem:'painel'});
+    if (error){ b.disabled = false; return er(error.code === '23P01' ? 'Já tem cliente nesse horário.' : 'Não consegui marcar. Tente de novo.'); }
+    dia = di; await ler(); aviso = 'Marcado: ' + no + ', ' + hm(i) + '.'; aba = 'agenda'; tela(); scrollTo(0,0); };
+}
+function fechar(){
+  app.innerHTML = `<form id="f"><h1>Fechar horário</h1><p class="sub">Folga, feriado ou compromisso. O que fechar aqui some do site na hora.</p>
+    <label for="ti">O que fechar</label><select id="ti"><option value="d">Dia inteiro</option><option value="v">Vários dias seguidos</option><option value="h">Só algumas horas</option></select>
+    <div class="two"><div><label for="d1" id="l1">Dia</label><input id="d1" type="date" value="${dia}" min="${iso(agora())}" required></div><div id="b2" hidden><label for="d2">Até o dia</label><input id="d2" type="date" value="${mais(dia,1)}" min="${iso(agora())}"></div></div>
+    <div class="two" id="bh" hidden><div><label for="h1">Das</label><select id="h1">${horas('12:00')}</select></div><div><label for="h2">Até</label><select id="h2">${horas('13:00')}</select></div></div>
+    <label for="mo">Motivo (só você vê)</label><input id="mo" maxlength="80" autocomplete="off"><div id="m"></div><button class="btn full" style="margin-top:22px">Fechar</button></form>`;
+  $('#ti').onchange = () => { const v = $('#ti').value; $('#b2').hidden = v !== 'v'; $('#bh').hidden = v !== 'h'; $('#l1').textContent = v === 'v' ? 'Do dia' : 'Dia'; };
+  $('#f').onsubmit = async e => { e.preventDefault(); const v = $('#ti').value, a = $('#d1').value, z = v === 'v' ? $('#d2').value : a, er = t => { $('#m').innerHTML = msg(t,1); };
+    if (!z || z < a) return er('O último dia precisa ser depois do primeiro.'); const i = v === 'h' ? a+'T'+$('#h1').value : a+'T00:00', f = v === 'h' ? a+'T'+$('#h2').value : mais(z,1)+'T00:00'; if (f <= i) return er('A hora final precisa ser depois da primeira.');
+    const b = $('#f .btn'); b.disabled = true; const {error} = await db.from('bloqueios').insert({inicio:i,fim:f,motivo:$('#mo').value.trim()||null}); if (error){ b.disabled = false; return er('Não consegui fechar. Tente de novo.'); }
+    await ler(); const n = D.ag.filter(x => x.inicio.slice(0,16) < f && x.fim.slice(0,16) > i).length; dia = a; aba = 'agenda';
+    aviso = 'Fechado no site.' + (n ? ` Atenção: ${n === 1 ? 'tem 1 cliente já marcado' : 'tem ' + n + ' clientes já marcados'} nesse período. Avise pelo WhatsApp.` : ''); tela(); scrollTo(0,0); };
+}
+function semana(){
+  app.innerHTML = `<h1>Dias e horas</h1><p class="sub">Quando a barbearia abre toda semana.</p>${msg(aviso)}<form id="f"><div class="sem">${[1,2,3,4,5,6,0].map(w => { const h = D.ho.find(x => x.dia === w);
+    return `<div class="sd" data-w="${w}"><label class="t">${WDL[w]}<input class="sw" type="checkbox"${h.aberto?' checked':''}></label><div class="c"${h.aberto?'':' hidden'}><div class="two"><div><label>Abre<select class="a">${horas(h.abre.slice(0,5))}</select></label></div><div><label>Fecha<select class="z">${horas(h.fecha.slice(0,5))}</select></label></div></div>
+      <label>Pausa<select class="p"><option value="">Sem pausa</option>${(() => { const at = h.pausa_ini ? h.pausa_ini.slice(0,5)+'-'+h.pausa_fim.slice(0,5) : '', op = ['11:30-13:00','12:00-13:00','12:00-13:30','12:00-14:00','13:00-14:00']; if (at && !op.includes(at)) op.push(at); return op.map(o => `<option value="${o}"${o===at?' selected':''}>${o.replace('-',' às ')}</option>`).join(''); })()}</select></label></div></div>`; }).join('')}</div>
+    <div id="m"></div><button class="btn full" style="margin-top:22px">Salvar</button></form>`;
+  document.querySelectorAll('.sw').forEach(s => s.onchange = () => { s.closest('.sd').querySelector('.c').hidden = !s.checked; });
+  $('#f').onsubmit = async e => { e.preventDefault(); const L = [...document.querySelectorAll('.sd')].map(s => { const q = c => s.querySelector(c), p = q('.p').value.split('-'); return {dia:+s.dataset.w, aberto:q('.sw').checked, abre:q('.a').value, fecha:q('.z').value, pausa_ini:p[0]||null, pausa_fim:p[1]||null}; });
+    const ruim = L.find(x => x.fecha <= x.abre); if (ruim){ $('#m').innerHTML = msg(WDL[ruim.dia] + ': a hora de fechar precisa ser depois da de abrir.',1); return; }
+    const b = $('#f .btn'); b.disabled = true; b.textContent = 'Salvando…';
+    const r = await Promise.all(L.map(({dia:w, ...x}) => db.from('horarios').update(x).eq('dia',w))); await ler(); aviso = r.some(x => x.error) ? 'Alguma parte não salvou. Confira e tente de novo.' : 'Salvo. O site já mostra os novos horários.'; tela(); scrollTo(0,0); };
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = async () => { aba = b.dataset.t; tela(); scrollTo(0,0); if (aba === 'agenda' && await ler() && aba === 'agenda') tela(); });
+$('#sair').onclick = async () => { await db.auth.signOut(); D = {ag:[],bl:[],ho:[],sv:[]}; aba = 'agenda'; entrar(); };
+/* novos clientes aparecem sozinhos */
+const renovar = async () => { if (!logado || document.hidden || aba !== 'agenda' || $('.certeza')) return; const t = JSON.stringify([D.ag,D.bl]); if (await ler() && t !== JSON.stringify([D.ag,D.bl]) && aba === 'agenda' && !$('.certeza')) { const y = scrollY; tela(); scrollTo(0,y); } };
+setInterval(renovar, 45000); document.addEventListener('visibilitychange', renovar);
+codigo() ? primeiro(codigo()) : abrir();
+})();
+</script>
+</body>
+</html>
